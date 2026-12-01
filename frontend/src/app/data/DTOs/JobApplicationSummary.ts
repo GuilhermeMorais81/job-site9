@@ -1,6 +1,6 @@
-import { Applicant } from "./Applicant";
+import { UserSummary } from "./UserSummary";
 
 export interface JobApplicationSummary {
-    applicant : Applicant,
+    applicant : UserSummary,
     job : string;
 }

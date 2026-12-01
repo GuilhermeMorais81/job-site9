@@ -3,6 +3,7 @@ import { EntityServices } from './entity-services';
 import { Observable } from 'rxjs';
 import { JobSummary } from '../data/DTOs/JobSummary';
 import { API_URL } from '../../api.constants';
+import { Job } from '../data/DTOs/Job';
 
 @Injectable({
   providedIn: 'root',
@@ -10,5 +11,9 @@ import { API_URL } from '../../api.constants';
 export class JobServices extends EntityServices {
     listJobs() : Observable<JobSummary[]> {
         return this.http.get<JobSummary[]>(`${API_URL}/jobs`);
+    }
+
+    getOne(id : string): Observable<Job> {
+        return this.http.get<Job>(`${API_URL}/jobs/${id}`);
     }
 }

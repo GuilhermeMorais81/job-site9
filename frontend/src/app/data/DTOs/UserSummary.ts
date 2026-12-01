@@ -1,4 +1,4 @@
-export interface Applicant {
+export interface UserSummary {
     id : string;
     name : string;
 }

@@ -1,19 +1,34 @@
 <section class="page">
-  <div class="ad">
-    <article class="ad-body">
-      <p class="company">Acme Corporation</p>
-      <h1 class="display">Desenvolvedor Front-End Sênior</h1>
+  <a href="/" class="back meta">voltar ao inicio</a>
+  @if(!notFound) {
+    <div class="ad">
+      <article class="ad-body">
+        <p class="company">{{job()?.company.name}}</p>
+        <h1 class="display">{{job()?.title}}</h1>
 
-      <h2 class="section-title">Sobre a vaga</h2>
-      <p class="description">Estamos procurando um desenvolvedor front-end experiente para ajudar a construir e escalar nossas principais aplicações web usando Angular moderno e TypeScript.</p>
-    </article>
+        <h2 class="section-title">Sobre a vaga</h2>
+        <p class="description">
+          @if(noDescription) {
+            A empresa não deu descrições da vaga...
+          }
+          @else {
+            {{job()?.description}}
+          }
+        </p>
+      </article>
 
-    <section class="ad-side panel" aria-label="Resumo da vaga">
-      <dl>
-        <dt class="meta">Salário</dt>
-        <dd class="salary">120.000</dd>
-      </dl>
-      <button class="button button-primary button-large button-block" type="button">Candidatar-se agora</button>
-    </section>
-  </div>
+      <section class="ad-side panel" aria-label="Resumo da vaga">
+        <dl>
+          <dt class="meta">Salário</dt>
+          <dd class="salary">R$ {{job()?.salary}}</dd>
+        </dl>
+        <button class="button button-primary button-large button-block" type="button">Candidatar-se agora</button>
+      </section>
+    </div>
+  }
+  @else {
+    <h1>Vaga não encontrada...</h1>
+  }
+
+  
 </section>

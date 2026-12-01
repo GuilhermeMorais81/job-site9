@@ -24,4 +24,8 @@ export const routes: Routes = [
         component: Signup,
         title: 'Criar conta · jobsite'
     },
+    {
+        path: 'jobs/:id',
+        component:Detail
+    }
 ];
