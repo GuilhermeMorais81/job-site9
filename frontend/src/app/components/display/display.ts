@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { JobSummary } from '../../models/JobSummary';
+import { JobSummary } from '../../data/models/JobSummary';
 
 @Component({
   imports: [DatePipe, RouterLink],
