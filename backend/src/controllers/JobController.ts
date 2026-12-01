@@ -22,6 +22,27 @@ export const listJobs = async (
     res.status(200).json(Job.toJobSummaries(list as Job[]));
 }
 
+export const listJobsByCompany = async (
+    req : Request<{id :string},{},{}>,
+    res : Response
+) => {
+    const list = await orm.em.find(
+        Job,
+        {active: true, company: req.params.id}, 
+        {
+            fields: ['title', 'createdAt', 'company.name'],
+            populate: ['company'],
+            orderBy: {
+                createdAt:'DESC'
+            },
+            limit: 20, 
+            
+        }
+    )
+    res.status(200).json(Job.toJobSummaries(list as Job[]));
+}
+
+
 export const createJob = async (
     req : Request<{}, {}, JobCreation>,
     res : Response

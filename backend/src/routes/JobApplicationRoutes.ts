@@ -6,5 +6,5 @@ import { upload } from "../multer.js";
 export const jobApplicationRoutes = Router();
 
 jobApplicationRoutes.post('/jobs/:jobId/newJobApplication', upload.single('file'), addJobApplication);
-jobApplicationRoutes.get('/companies/:companyId/jobs/:jobId/jobApplications', listJobApplications);
-jobApplicationRoutes.get('/companies/:companyId/jobs/:jobId/jobApplications/:applicantId', loadJobApplication);
+jobApplicationRoutes.get('/companies/:companyId/jobs/:jobId', listJobApplications);
+jobApplicationRoutes.get('/companies/:companyId/jobs/:jobId/:applicantId', loadJobApplication);
