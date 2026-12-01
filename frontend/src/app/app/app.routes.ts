@@ -1,0 +1,27 @@
+import { Routes } from '@angular/router';
+import { Display } from '../components/display/display';
+import { Detail } from '../components/detail/detail';
+import { Login } from '../components/login/login';
+import { Signup } from '../components/signup/signup';
+
+export const routes: Routes = [
+    {
+        path: '',
+        component: Display,
+        title: 'tela inicial · jobsite'
+    },
+    {
+        path: 'detail',
+        component: Detail,
+    },
+    {
+        path: 'login',
+        component: Login,
+        title: 'Log in · jobsite'
+    },
+    {
+        path: 'signup',
+        component: Signup,
+        title: 'Criar conta · jobsite'
+    },
+];
