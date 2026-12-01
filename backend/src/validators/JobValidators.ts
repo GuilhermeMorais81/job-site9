@@ -8,9 +8,9 @@ export class JobValidators {
     private _job : JobCreation;
     private _companyId : string;
 
-    constructor(job : JobCreation, companyId : string) {
+    constructor(job : JobCreation) {
         this._job = job;
-        this._companyId = companyId;
+        this._companyId = job.companyId;
     }
 
     async isValidCompany(companyId : string) : Promise<Result> {

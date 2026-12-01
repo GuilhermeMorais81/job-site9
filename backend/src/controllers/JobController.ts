@@ -2,7 +2,6 @@ import type { Request, Response } from "express";
 import { orm } from "../app.js";
 import { Job } from "../models/Job.js";
 import type { JobCreation } from "../interfaces/JobCreation.js";
-import { title } from "node:process";
 
 export const listJobs = async (
     req : Request,
@@ -24,10 +23,10 @@ export const listJobs = async (
 }
 
 export const createJob = async (
-    req : Request<{ id : string }, {}, JobCreation>,
+    req : Request<{}, {}, JobCreation>,
     res : Response
 ) => {
-    const creation = await Job.create(req.body, req.params.id);
+    const creation = await Job.create(req.body);
     if(creation.isFailure)
         res.status(400).json({message: creation.errorMsg});
     orm.em.persist(creation.value);

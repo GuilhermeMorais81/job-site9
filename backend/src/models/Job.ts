@@ -29,17 +29,17 @@ export class Job {
         this.jobApplications = new Collection<JobApplication>(this);
     }
 
-    static async create(jobReq : JobCreation, companyId : string) : Promise<ResultValue<Job>> {
-        let jobValidator = new JobValidators(jobReq, companyId);
+    static async create(jobReq : JobCreation) : Promise<ResultValue<Job>> {
+        let jobValidator = new JobValidators(jobReq);
         let result = await jobValidator.isValidJob();
         if(result.isFailure)
             return ResultValue.failure(result.errorMsg!);
-        return ResultValue.successWithValue(this.toEntity(jobReq, companyId));
+        return ResultValue.successWithValue(this.toEntity(jobReq));
     }
 
-    static toEntity(job : JobCreation, companyId : string) :Job {
+    static toEntity(job : JobCreation) :Job {
         return new Job(
-            companyId,
+            job.companyId,
             job.title,
             job.description!,
             job.salary

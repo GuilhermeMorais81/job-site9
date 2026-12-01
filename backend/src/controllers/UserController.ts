@@ -15,7 +15,7 @@ export const createUser = async (
         return res.status(400).json({message: creation.errorMsg});
     orm.em.persist(creation.value);
     orm.em.flush();
-    res.status(200).json(creation.value);    
+    res.status(200).json(creation.value.toUserLoginRes());    
 }
 
 export const listUsers = async (
