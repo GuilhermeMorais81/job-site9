@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { EntityServices } from './entity-services';
 import { UserCreationReq } from '../data/DTOs/UserCreationReq';
 import { API_URL } from '../../api.constants';
+import { UserLogin } from '../data/DTOs/UserLogin';
 
 @Injectable({
     providedIn:'root'
@@ -16,6 +17,10 @@ export class UserServices extends EntityServices {
 
     signUp(user : UserCreationReq) : Observable<UserLoginRes> {
         return this.http.post<UserLoginRes>(`${API_URL}/users`, user);
+    }
+
+    signIn(user : UserLogin) : Observable<UserLoginRes> {
+        return this.http.post<UserLoginRes>(`${API_URL}/users/login`, user);
     }
 
     get isUserLogged() : boolean {

@@ -12,5 +12,12 @@ export class MessageServices {
         this.messageType.set(type)
         this.messageText.set(text);
         this.triggerMessage.set(true);
+        setTimeout(() => this.clear(), 5000);
+    }
+
+    clear() : void {
+        this.messageText.set('');
+        this.messageType.set('');
+        this.triggerMessage.set(false);
     }
 }

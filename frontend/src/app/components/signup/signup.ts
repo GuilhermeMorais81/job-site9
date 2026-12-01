@@ -49,7 +49,7 @@ export class Signup {
   private successSignUp(data : UserLoginRes) {
     this._userServices.logIn(data);
     this._messageServices.throwMessage("Conta criada com sucesso", "success");
-    this._sharedServices.msgBeforeRedirect(2000, "/");
+    this._sharedServices.redirectAndReload(2000, "/");
   }
 
   
