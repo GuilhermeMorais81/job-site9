@@ -124,10 +124,6 @@ a:hover {
     color: var(--accent);
 }
 
-h1, h2, h3, p {
-    margin: 0;
-}
-
 :focus-visible {
     outline: 2px solid var(--text);
     outline-offset: 2px;
