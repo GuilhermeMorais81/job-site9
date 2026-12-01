@@ -1,7 +1,7 @@
 <section class="page">
     
     <ul class="job-list">
-      @for(job of jobs(); track job.id) {
+      @for(job of _jobs(); track job.id) {
         <li>
           <a [routerLink]="['/jobs', job.id]" class="job-row">
             <div class="job-main">
@@ -15,7 +15,7 @@
         </li>
       }
       @empty {
-        <li class="state">Nenhuma vaga encontrada. Tente outro cargo.</li>
+        <li class="state">Algo errado ocorreu. Tente novamente mais tarde.</li>
       }
     </ul>
   

@@ -1,4 +1,4 @@
-import { Applicant } from "./applicant";
+import { Applicant } from "./Applicant";
 
 export interface JobApplicationSummary {
     applicant : Applicant,
