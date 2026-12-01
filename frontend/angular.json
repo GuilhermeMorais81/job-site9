@@ -2,8 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "yarn",
-    "analytics": "8cb769a9-031f-4522-8651-24d22c0b0499"
+    "packageManager": "npm",
+    "analytics": "77eb5c98-7c01-4dba-a09e-4470403ae106"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -27,7 +27,15 @@
             ],
             "styles": [
               "src/styles.css"
-            ]
+            ],
+            "server": "src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": []
+            },
+            "ssr": {
+              "entry": "src/server.ts"
+            }
           },
           "configurations": {
             "production": {

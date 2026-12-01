@@ -1,3 +1,4 @@
+/* You can add global styles to this file, and also import other style files */
 :root {
     --page: #f7f4ee;
     --card: #fdfbf7;
@@ -448,6 +449,12 @@ h1, h2, h3, p {
     padding: 24px;
     color: var(--text-3);
     font-size: 13px;
+}
+
+.site-icon-container {
+    font-family: "Eagle Lake", serif;
+    text-decoration: none;
+    font-size: .8rem;
 }
 
 @media (max-width: 720px) {

@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { Login } from './login/login'
-import { Signup } from './signup/signup';
-import { Display } from './display/display';
-import { Detail } from './detail/detail';
+import { Display } from './components/display/display';
+import { Detail } from './components/detail/detail';
+import { Login } from './components/login/login';
+import { Signup } from './components/signup/signup';
 
 export const routes: Routes = [
     {
@@ -11,7 +11,7 @@ export const routes: Routes = [
         title: 'Open roles · Workwise'
     },
     {
-        path: 'jobs/:id',
+        path: 'detail',
         component: Detail,
         title: 'Role · Workwise'
     },
@@ -25,8 +25,4 @@ export const routes: Routes = [
         component: Signup,
         title: 'Create an account · Workwise'
     },
-    {
-        path: '**',
-        redirectTo: ''
-    }
 ];

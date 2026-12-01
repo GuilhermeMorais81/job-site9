@@ -1,0 +1,39 @@
+<section class="page page-narrow">
+    <div class="panel">
+        <h1 class="form-title">Criar uma conta</h1>
+        <p class="form-intro">Candidatos se aplicam às vagas, empresas as publicam</p>
+
+        <form>
+            <div class="field">
+                <span class="label" id="accountTypeLabel">Tipo de conta<span class="required" aria-hidden="true">*</span></span>
+                <div class="segmented" role="radiogroup" aria-labelledby="accountTypeLabel">
+                    <input type="radio" name="accountType" id="typeUser" value="user" checked>
+                    <label for="typeUser">Candidato</label>
+
+                    <input type="radio" name="accountType" id="typeCompany" value="company">
+                    <label for="typeCompany">Empresa</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="name">Nome completo<span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+                <label for="email">E-mail<span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Senha<span class="required" aria-hidden="true">*</span></label>
+                <input type="password" id="password" name="password" autocomplete="new-password" aria-describedby="passwordHint" required>
+                <p class="hint" id="passwordHint">6 a 30 caracteres</p>
+            </div>
+
+            <button type="submit" class="button button-primary button-large button-block">
+                Criar conta
+            </button>
+        </form>
+    </div>
+</section>
