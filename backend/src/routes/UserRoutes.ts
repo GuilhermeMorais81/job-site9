@@ -3,6 +3,6 @@ import { createUser, listUsers, loginUser } from "../controllers/UserController.
 
 export const userRoutes = Router();
 
-userRoutes.post('/', createUser);
-userRoutes.get("/get-all", listUsers);
-userRoutes.post("/login", loginUser);
+userRoutes.post('/users', createUser);
+userRoutes.get("/users", listUsers);
+userRoutes.post("/users/login", loginUser);

@@ -12,7 +12,7 @@ app.use(cors({
 }))
 app.use(express.json());
 app.use((req, res, next) => {RequestContext.create(orm.em, next)})
-app.use('/user', userRoutes);
+app.use('/', userRoutes);
 app.use('/', jobRoutes);
 app.use('/', jobApplicationRoutes);
 const PORT = 3000;
