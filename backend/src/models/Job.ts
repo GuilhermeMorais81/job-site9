@@ -21,8 +21,8 @@ export class Job {
     constructor(companyId : string, title : string, description : string, salary : number) {
         this.company = orm.em.getReference(User, companyId);
         this.id = randomUUID();
-        this.title = title;
-        this.description = description;
+        this.title = title.trim();
+        this.description = description.trim();
         this.salary = salary;
         this.active = true;
         this.createdAt = new Date();

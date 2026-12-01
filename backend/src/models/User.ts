@@ -19,8 +19,8 @@ export class User {
 
     constructor(name : string, email : string, passwordHash : string, isCompany : boolean) {
         this.id = randomUUID();
-        this.name = name;
-        this.email = email;
+        this.name = name.trim();
+        this.email = email.trim();
         this.passwordHash = passwordHash;
         this.isCompany = isCompany;
         this.jobs = isCompany ? new Collection<Job>(this) : null;
