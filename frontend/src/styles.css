@@ -139,6 +139,10 @@ a:hover {
     max-width: 440px;
 }
 
+.page-medium {
+    max-width: 700px;
+}
+
 .display {
     font-family: var(--font-serif);
     font-weight: 500;

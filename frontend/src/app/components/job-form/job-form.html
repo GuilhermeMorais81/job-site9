@@ -1,0 +1,57 @@
+<section class="page page-medium">
+    <div class="panel">
+        <h1 class="form-title">Criar uma vaga</h1>
+        <p class="form-intro">preencha os campos para anunciar sua vaga</p>
+
+        <form ngNativeValidate #jobForm="ngForm" (submit)="create()">
+            
+            <div class="field">
+                <label for="title">Titulo<span class="required" aria-hidden="true">*</span></label>
+                <input 
+                    placeholder="digite o titulo..." 
+                    type="text" 
+                    ngModel 
+                    name="title" 
+                    required
+                    minlength="6" 
+                    maxlength="160"
+                >
+            </div>
+
+            <div class="field">
+                <label for="description">descrição</label>
+                <textarea 
+                    rows="5" 
+                    cols="78" 
+                    placeholder="descreva a vaga..." 
+                    name="description" 
+                    ngModel
+                >
+                </textarea>
+            </div>
+
+            <div class="field">
+                <label for="salary">Salario<span class="required" aria-hidden="true">*</span></label>
+                <input 
+                    placeholder="digite o salario da vaga..." 
+                    type="number" name="salary" 
+                    step="100" 
+                    required 
+                    ngModel
+                    min="0"
+                >
+            </div>
+
+            @if(_messageServices.triggerMessage()) {
+                <app-ui-message 
+                    [msgType]="_messageServices.messageType()",
+                    [text]="_messageServices.messageText()"
+                />
+            }
+
+            <button type="submit" class="button button-primary button-large button-block">
+                Criar vaga
+            </button>
+        </form>
+    </div>
+</section>

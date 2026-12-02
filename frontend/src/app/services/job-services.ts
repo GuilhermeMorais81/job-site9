@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { JobSummary } from '../data/DTOs/JobSummary';
 import { API_URL } from '../../api.constants';
 import { Job } from '../data/DTOs/Job';
+import { JobCreation } from '../data/DTOs/JobCreation';
 
 @Injectable({
   providedIn: 'root',
@@ -15,5 +16,9 @@ export class JobServices extends EntityServices {
 
     getOne(id : string): Observable<Job> {
         return this.http.get<Job>(`${API_URL}/jobs/${id}`);
+    }
+
+    create(job : JobCreation) : Observable<Job> {
+        return this.http.post<Job>(`${API_URL}/jobs`, job);
     }
 }

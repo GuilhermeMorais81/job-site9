@@ -6,15 +6,18 @@ import { EntityServices } from './entity-services';
 import { UserCreationReq } from '../data/DTOs/UserCreationReq';
 import { API_URL } from '../../api.constants';
 import { UserLogin } from '../data/DTOs/UserLogin';
+import { Router } from '@angular/router';
 
 @Injectable({
     providedIn:'root'
 })
 export class UserServices extends EntityServices {
     private _localStrServices = inject(LocalStorageServices);
+    private router = inject(Router);
+    private _user = signal<UserLoginRes | null>(this._localStrServices.getItem("user"));
     private _isUserLogged = 
-        signal<boolean>(this._localStrServices.getItem("user") !== null);
-
+        signal<boolean>(this._user() !== null);
+        
     signUp(user : UserCreationReq) : Observable<UserLoginRes> {
         return this.http.post<UserLoginRes>(`${API_URL}/users`, user);
     }
@@ -45,4 +48,9 @@ export class UserServices extends EntityServices {
             this._localStrServices.getItem("user") : 
             null;
     }
+
+    isUserCompany() : boolean {
+        return !this._isUserLogged() ? false : this._user()?.isCompany!;
+    }
+
 }

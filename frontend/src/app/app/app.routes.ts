@@ -3,6 +3,7 @@ import { Display } from '../components/display/display';
 import { Detail } from '../components/detail/detail';
 import { Login } from '../components/login/login';
 import { Signup } from '../components/signup/signup';
+import { JobForm } from '../components/job-form/job-form';
 
 export const routes: Routes = [
     {
@@ -27,5 +28,9 @@ export const routes: Routes = [
     {
         path: 'jobs/:id',
         component:Detail
+    },
+    {
+        path:"create-job",
+        component:JobForm
     }
 ];
