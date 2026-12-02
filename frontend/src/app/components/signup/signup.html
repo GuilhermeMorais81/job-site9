@@ -17,7 +17,14 @@
 
             <div class="field">
                 <label for="name">Nome completo<span class="required" aria-hidden="true">*</span></label>
-                <input type="text" ngModel name="name" required>
+                <input 
+                    type="text" 
+                    ngModel 
+                    name="name" 
+                    required
+                    minlength="3" 
+                    maxlength="100"
+                >
             </div>
 
             <div class="field">
