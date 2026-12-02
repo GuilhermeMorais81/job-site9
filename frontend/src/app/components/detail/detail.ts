@@ -1,9 +1,13 @@
-import { Component, inject, Input, OnInit, signal } from '@angular/core';
+import { afterNextRender, Component, inject, Input, OnInit, signal } from '@angular/core';
 import { Job } from '../../data/DTOs/Job';
 import { JobServices } from '../../services/job-services';
+import { FormsModule } from '@angular/forms';
+import { FileForm } from '../file-form/file-form';
+import { JobApplicationForm } from '../job-application-form/job-application-form';
+import { UserServices } from '../../services/user-services';
 
 @Component({
-  imports: [],
+  imports: [FormsModule, JobApplicationForm],
   selector: 'app-detail',
   styleUrl: './detail.css',
   templateUrl: './detail.html',
@@ -13,6 +17,8 @@ export class Detail implements OnInit {
   job = signal<Job | null>(null);
   private _notFound = signal<boolean>(true);
   private _jobServices = inject(JobServices);
+  private _userServices = inject(UserServices);
+  private _isCompany = signal<boolean>(false);
 
   get notFound() : boolean {
     return this._notFound();
@@ -20,6 +26,12 @@ export class Detail implements OnInit {
 
   get noDescription() : boolean {
     return this.job()?.description === null;
+  }
+
+  constructor() {
+    afterNextRender(() => {
+      this._isCompany.set(this._userServices.isUserCompany());
+    })
   }
 
   ngOnInit(): void {

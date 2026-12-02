@@ -1,4 +1,4 @@
 export interface JobApplication {
     userId: string;
-    file : File
+    file : File;
 }

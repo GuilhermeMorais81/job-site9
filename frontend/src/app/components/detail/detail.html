@@ -22,9 +22,20 @@
           <dt class="meta">Salário</dt>
           <dd class="salary">R$ {{job()?.salary}}</dd>
         </dl>
-        <button class="button button-primary button-large button-block" type="button">Candidatar-se agora</button>
+        <button 
+          class="button button-primary button-large button-block" 
+          type="button" 
+          data-bs-toggle="modal" 
+          data-bs-target="#uploadModal"
+          [disabled]="_isCompany()"
+        >
+          Candidatar-se agora
+        </button>
       </section>
     </div>
+    <app-job-application-form
+      [jobId]="id"
+    />
   }
   @else {
     <h1>Vaga não encontrada...</h1>

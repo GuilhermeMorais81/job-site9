@@ -49,6 +49,10 @@ export class UserServices extends EntityServices {
             null;
     }
 
+    getId() : string | null {
+        return this._user()?.id!;
+    }
+
     isUserCompany() : boolean {
         return !this._isUserLogged() ? false : this._user()?.isCompany!;
     }
