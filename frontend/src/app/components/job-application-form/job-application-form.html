@@ -1,10 +1,6 @@
-@if(!forbiddenAcess()) {
-    <app-file-form 
-        [title]="'Exportar curriculo'"
-        [label]="'Adicione o seu curriculo'"
-        (fileSent)="apply($event)"
-    />
-}
-@else {
-    <h1>Empresas não podem se candidatar a vagas</h1>
-}
+
+<app-file-form 
+    [title]="'Exportar curriculo'"
+    [label]="'Adicione o seu curriculo'"
+    (fileSent)="apply($event)"
+/>
