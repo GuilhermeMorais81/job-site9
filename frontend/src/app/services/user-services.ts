@@ -33,7 +33,6 @@ export class UserServices extends EntityServices {
     logIn(user : UserLoginRes) {
         this._localStrServices.setItem("user", user);
         this._isUserLogged.set(true);
-        console.log(this.isUserLogged)
     }
 
 
@@ -43,7 +42,6 @@ export class UserServices extends EntityServices {
     }
 
     getUser() : UserLoginRes | null {
-        console.log(this.isUserLogged)
         return this.isUserLogged ? 
             this._localStrServices.getItem("user") : 
             null;
