@@ -25,4 +25,8 @@ export class JobServices extends EntityServices {
     getByTitle(title : string) : Observable<JobSummary[]> {
         return this.http.get<JobSummary[]>(`${API_URL}/jobs/search/title=${title}`);
     }
+
+    getByCompany(companyId : string) : Observable<JobSummary[]> {
+        return this.http.get<JobSummary[]>(`${API_URL}/companies/${companyId}/jobs`);
+    }
 }

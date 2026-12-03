@@ -43,7 +43,7 @@
                         <li>
                             <h6 class="dropdown-header fs-6 border-bottom">{{_user()?.name}}</h6>
                             @if(_user()?.isCompany) {
-                                <a class="dropdown-item rounded py-2 mt-2" href="">suas vagas</a>
+                                <a class="dropdown-item rounded py-2 mt-2" href="/company/{{_user()?.id}}/jobs">suas vagas</a>
                                 <a class="dropdown-item rounded py-2 mt-2" href="create-job">Criar vaga</a>
                             }
                             <button class="dropdown-item rounded py-2 text-danger mt-2" (click)="logOut()">Sair</button>
