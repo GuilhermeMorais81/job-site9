@@ -1,0 +1,21 @@
+<section class="page">
+    <h2>{{title()}}</h2>
+  <ul class="job-list">
+    @for(job of jobs(); track job.id) {
+      <li>
+        <a [routerLink]="[routerPrefix(), job.id]" class="job-row">
+          <div class="job-main">
+            <h2 class="job-title">
+              {{ job.title }}
+            </h2>
+            <p class="job-company">{{ job.company }}</p>
+          </div>
+          <span class="meta">{{ job.createdAt| date:"d 'de' MMM" }}</span>
+        </a>
+      </li>
+    }
+    @empty {
+      <li class="state">{{emptyMessage()}}</li>
+    }
+  </ul>
+</section>
