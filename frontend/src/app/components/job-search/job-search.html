@@ -2,5 +2,10 @@
     <div class="h1 m-5">Pesquisa não encontrada...</div>
 }
 @else {
-    <app-display [query]="query()"/>
+    <app-job-listing 
+        [emptyMessage]="'nenhum resultado encontrado...'"
+        [jobs]="_jobs()"
+        [title]="`Resultados para ${query()}`"
+        [routerPrefix]="'/jobs'"
+    />
 }
