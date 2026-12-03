@@ -3,6 +3,7 @@ import { JobApplication } from "../models/JobApplication.js";
 import { orm } from "../app.js";
 import { JobApplicationSchema } from "../mappings/JobApplicationMapping.js";
 import { User } from "../models/User.js";
+import { wrap } from "@mikro-orm/core";
 
 export const addJobApplication =  async (
     req : Request<{ jobId : string}, {}, {userId : string}>,
@@ -31,7 +32,11 @@ export const listJobApplications = async (
         {job: req.params.jobId},
         {fields:['applicant.name']}
     );
-    res.status(200).json(list);
+    let response = JobApplication.toJobApplicationList(
+        req.params.companyId, 
+        list.map((item) => wrap(item).toPOJO().applicant)
+    );
+    res.status(200).json(response);
 }
 
 export const loadJobApplication = async (

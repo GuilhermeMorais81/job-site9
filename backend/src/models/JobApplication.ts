@@ -1,4 +1,6 @@
 import { orm } from "../app.js";
+import type { JobApplicationList } from "../interfaces/JobApplicationList.js";
+import type { JobApplicationListITem } from "../interfaces/JobApplicationListITem.js";
 import { ResultValue } from "../shared/ResultValue.js";
 import { JobApplicationValidators } from "../validators/JobApplicationValidators.js";
 import { Job } from "./Job.js";
@@ -34,6 +36,13 @@ export class JobApplication {
             userId,
             cv
         )
+    }
+
+    static toJobApplicationList(companyId : string, items : JobApplicationListITem[]) : JobApplicationList {
+        return {
+            companyId:companyId,
+            applicants: items
+        }
     }
 
 
