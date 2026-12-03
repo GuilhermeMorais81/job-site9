@@ -5,9 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { FileForm } from '../file-form/file-form';
 import { JobApplicationForm } from '../job-application-form/job-application-form';
 import { UserServices } from '../../services/user-services';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [FormsModule, JobApplicationForm],
+  imports: [FormsModule, JobApplicationForm, DatePipe],
   selector: 'app-detail',
   styleUrl: './detail.css',
   templateUrl: './detail.html',

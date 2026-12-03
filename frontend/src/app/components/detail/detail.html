@@ -5,6 +5,7 @@
       <article class="ad-body">
         <p class="company">{{job()?.company.name}}</p>
         <h1 class="display">{{job()?.title}}</h1>
+        <p>postada em {{ job()?.createdAt| date:'longDate':'':'pt-BR'  }}</p>
 
         <h2 class="section-title">Sobre a vaga</h2>
         <p class="description">
