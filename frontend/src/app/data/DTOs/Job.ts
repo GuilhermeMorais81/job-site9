@@ -1,5 +1,6 @@
 import { UserSummary } from "./UserSummary";
 
+
 export interface Job {
     id : string;
     company : UserSummary;

@@ -143,6 +143,11 @@ a:hover {
     max-width: 700px;
 }
 
+.state {
+  padding: 24px 4px;
+  color: var(--text-2);
+}
+
 .display {
     font-family: var(--font-serif);
     font-weight: 500;

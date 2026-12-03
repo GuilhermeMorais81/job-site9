@@ -1,0 +1,36 @@
+
+@if(!isEmpty()) {
+    <div id="container" class="d-flex justify-content-center align-items-center flex-column gap-3">
+        <div class="w-75 text-start mt-4">
+            <h2 class="h2">Candidatos:</h2>
+        </div>
+        <div class="w-75">
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <tbody>
+                        @for(jobApply of _jobApplications().applicants; track jobApply.id) {
+                            <tr>
+                            <th scope="row">1</th>
+                                <td>{{jobApply.name}}</td>
+                            <td>
+                                <a 
+                                    href="{{API}}/companies/{{companyId}}/jobs/{{jobId}}/{{jobApply.id}}" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer" 
+                                    class="btn btn-primary"
+                                >
+                                    Visualizar curriculo
+                                </a>
+                            </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+@else {
+    <h4 class="h4 text-center mt-5">Ninguém se candidatou a vaga ainda...</h4>
+}
+

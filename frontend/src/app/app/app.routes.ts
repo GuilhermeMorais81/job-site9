@@ -6,6 +6,7 @@ import { Signup } from '../components/signup/signup';
 import { JobForm } from '../components/job-form/job-form';
 import { JobSearch } from '../components/job-search/job-search';
 import { DisplayCompanyJobs } from '../components/display-company-jobs/display-company-jobs';
+import { JobApplicationListing } from '../components/job-application-listing/job-application-listing';
 
 export const routes: Routes = [
     {
@@ -42,5 +43,9 @@ export const routes: Routes = [
     {
         path: "company/:id/jobs",
         component:DisplayCompanyJobs
+    },
+    {
+        path:"companies/:companyId/jobs/:jobId",
+        component:JobApplicationListing
     }
 ];
