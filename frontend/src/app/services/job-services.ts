@@ -21,4 +21,8 @@ export class JobServices extends EntityServices {
     create(job : JobCreation) : Observable<Job> {
         return this.http.post<Job>(`${API_URL}/jobs`, job);
     }
+
+    getByTitle(title : string) : Observable<JobSummary[]> {
+        return this.http.get<JobSummary[]>(`${API_URL}/jobs/search/title=${title}`);
+    }
 }

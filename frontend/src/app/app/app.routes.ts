@@ -4,6 +4,7 @@ import { Detail } from '../components/detail/detail';
 import { Login } from '../components/login/login';
 import { Signup } from '../components/signup/signup';
 import { JobForm } from '../components/job-form/job-form';
+import { JobSearch } from '../components/job-search/job-search';
 
 export const routes: Routes = [
     {
@@ -32,5 +33,9 @@ export const routes: Routes = [
     {
         path:"create-job",
         component:JobForm
+    },
+    {
+        path: "job-search",
+        component:JobSearch
     }
 ];
